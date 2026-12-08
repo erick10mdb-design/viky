@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi CV | Virginia Agapito Rafael</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="avatar"><img src="foto-virginia.jpeg" alt="Virginia Agapito" onerror="this.style.display='none';this.parentElement.textContent='VA';"></div>
+    <h2>Virginia Agapito</h2>
+    <p>Estudiante de I.I</p>
+  </div>
+  <nav><a class="active" href="index.html">🏠 Inicio</a>
+<a class="" href="cv.html">📄 Mi CV</a>
+<a class="" href="proyectos.html">💻 Proyectos</a>
+<a class="" href="personal.html">🌸 Desarrollo Personal</a>
+<a class="" href="aprendizaje.html">📚 Aprendizaje</a>
+<a class="" href="profesional.html">🚀 Identidad Profesional</a>
+<a class="" href="actividades.html">📝 Actividades</a></nav>
+</aside>
+<main>
+  <header class="top">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Abrir menú">☰</button>
+    <span>✨ Mi espacio académico</span>
+    <span>PORTAFOLIO / CV</span>
+  </header>
+  <header class="hero">
+    <div class="eyebrow">✦ PERFIL ACADÉMICO</div>
+    <h1>Mi perfil profesional</h1>
+    <div class="foto-cv">
+    <img src="foto-virginia.jpeg" alt="Fotografía de Virginia Agapito"></div>
+    <p>Conociendo mis habilidades, conocimientos y objetivos para el futuro.</p>
+  </header>
+  
+<div class="grid">
+ <section class="card span6">
+  <h2>Virginia Agapito Rafael</h2>
+  <p><b>Mi información personal</b></p>
+  <div class="fact"><b>Edad:</b> 20 años</div>
+  <div class="fact"><b>Semestre:</b> Quinto</div>
+  <div class="fact"><b>Institución:</b> Tecnológico de Estudios Superiores de San Felipe del Progreso</div>
+  <div class="fact"><b>Formación:</b> Estudiante de Ingeniería Informática</div>
+  <div class="fact"><b>Interés:</b> 🔐 Ciberseguridad</div>
+  <div class="fact"><b>Correo:</b> virginiaagapitorafal@gmail.com</div>
+ </section>
+ <section class="card span6">
+  <h2>🎯 Objetivo profesional</h2>
+  <p>Orientar mi formación hacia la ciberseguridad, fortalecer mis conocimientos técnicos y aprender a identificar riesgos digitales para contribuir a la protección de sistemas, redes y datos.</p>
+  <h3>Perfil profesional</h3>
+  <p>Estudiante de Ingeniería Informática con interés en programación, desarrollo web, electrónica y seguridad digital. Me considero una persona responsable, con disposición para aprender, resolver problemas y desarrollar soluciones tecnológicas.</p>
+ </section>
+ <section class="card span6">
+  <h2>💻 Habilidades técnicas</h2>
+  <ul><li>Fundamentos de programación.</li><li>Desarrollo de páginas web con HTML y CSS.</li><li>Conocimientos básicos de JavaScript.</li><li>Manejo de bases de datos MySQL.</li><li>Prácticas con Arduino y ESP32.</li><li>Interés en redes y ciberseguridad.</li></ul>
+ </section>
+ <section class="card span6">
+  <h2>🌟 Habilidades personales</h2>
+  <ul><li>Responsabilidad.</li><li>Organización.</li><li>Trabajo en equipo.</li><li>Creatividad.</li><li>Comunicación.</li><li>Disposición para aprender.</li></ul>
+ </section>
+ <section class="card span12">
+  <h2>🚀 Metas profesionales</h2>
+  <p>Continuar mejorando mis conocimientos de informática, adquirir experiencia mediante proyectos y prácticas, especializarme en ciberseguridad y conseguir un trabajo estable que me permita crecer profesionalmente.</p>
+ </section>
+</div>
+
+  <footer>© <span class="year"></span> Virginia Agapito Rafael · Portafolio académico<br>Diseñado con dedicación ✿</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+document.querySelectorAll('.sidebar nav a').forEach(link => link.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open')));
+const search = document.getElementById('searchInput');
+if(search) search.addEventListener('input', function() {
+ const term=this.value.toLowerCase();
+ document.querySelectorAll('[data-searchable]').forEach(item => item.style.display=item.textContent.toLowerCase().includes(term)?'':'none');
+});
+</script>
+</body>
+</html>

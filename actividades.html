@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Actividades | Virginia Agapito Rafael</title>
+
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        main {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+        }
+
+        /* APARTADO DE VIDEO Y DOCUMENTO */
+
+        .multimedia-card {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .multimedia-card p {
+            line-height: 1.6;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .media-panel {
+            min-width: 0;
+            padding: 18px;
+            border-radius: 18px;
+            background: #faf7ff;
+        }
+
+        .media-panel h3 {
+            margin-top: 0;
+        }
+
+        .media-frame {
+            display: block;
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+            background: #eee;
+        }
+
+        .video-frame {
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .pdf-frame {
+            height: min(78vh, 850px);
+            min-height: 420px;
+        }
+
+        .media-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .media-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 17px;
+            border-radius: 12px;
+            background: #8966c9;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .media-link:hover {
+            filter: brightness(.96);
+        }
+
+        img, video, iframe {
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* ADAPTACIÓN PARA CELULARES */
+
+        @media (max-width: 768px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: min(280px, 82vw) !important;
+                height: 100vh !important;
+                overflow-y: auto !important;
+                z-index: 1000 !important;
+                transform: translateX(-110%);
+                transition: transform .25s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            main {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            .top {
+                flex-wrap: wrap;
+                padding: 12px;
+            }
+
+            .top span {
+                font-size: 13px;
+            }
+
+            .menu-toggle {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero,
+            main > section,
+            main > footer {
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+
+            .card {
+                padding: 16px !important;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: normal;
+            }
+
+            .media-panel {
+                padding: 12px;
+            }
+
+            .pdf-frame {
+                height: 65vh;
+                min-height: 350px;
+            }
+
+            .media-link {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .top span:last-child {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .pdf-frame {
+                height: 58vh;
+                min-height: 300px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="avatar">
+                <img
+                    src="foto-virginia.jpeg"
+                    alt="Virginia Agapito"
+                    onerror="this.style.display='none';this.parentElement.textContent='VA';"
+                >
+            </div>
+
+            <h2>Virginia Agapito</h2>
+
+            <p>Estudiante de I.I</p>
+
+        </div>
+
+        <nav>
+
+            <a class="active" href="index.html">🏠 Inicio</a>
+
+            <a href="cv.html">📄 Mi CV</a>
+
+            <a href="proyectos.html">💻 Proyectos</a>
+
+            <a href="personal.html">🌸 Desarrollo Personal</a>
+
+            <a href="aprendizaje.html">📚 Aprendizaje</a>
+
+            <a href="profesional.html">🚀 Identidad Profesional</a>
+
+            <a class="active" href="actividades.html">📝 Actividades</a>
+
+        </nav>
+
+    </aside>
+
+
+    <main>
+
+        <div class="top">
+
+            <button
+                class="menu-toggle"
+                onclick="document.getElementById('sidebar').classList.toggle('open')"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <span>✨ Mi espacio académico</span>
+
+            <span>PORTAFOLIO / ACTIVIDADES</span>
+
+        </div>
+
+
+        <header class="hero">
+
+            <small>✦ PORTAFOLIO ACADÉMICO</small>
+
+            <h1>Mis actividades</h1>
+
+            <p>
+                Actividades académicas, tutorías y experiencias
+                que fortalecen mi formación profesional.
+            </p>
+
+        </header>
+
+
+        <section class="card">
+
+            <h2>📝 Actividad de tutoría</h2>
+
+            <span class="pill">Identidad profesional</span>
+
+            <span class="pill">Ética profesional</span>
+
+            <span class="pill">Participación universitaria</span>
+
+            <h3>
+                Identidad Profesional, Ética y Participación Universitaria
+            </h3>
+
+            <p>
+                Esta actividad tiene como propósito analizar una
+                situación de la comunidad universitaria y reconocer
+                la importancia de la identidad profesional, la ética
+                y la participación responsable.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>📌 Etapa 1. Análisis del contexto</h2>
+
+            <h3>Situación identificada</h3>
+
+            <p>
+                La conexión a Internet en el Tecnológico de Estudios
+                Superiores de San Felipe del Progreso presenta lentitud,
+                lo que afecta las clases, prácticas, entrega de trabajos
+                en plataformas y consultas de información.
+            </p>
+
+            <h3>Hechos comprobables</h3>
+
+            <p>
+                Se identifica lentitud en el servicio, especialmente
+                durante las horas de mayor uso. La situación puede
+                documentarse mediante pruebas de velocidad, capturas,
+                fechas y horarios.
+            </p>
+
+            <h3>Opiniones o versiones no verificadas</h3>
+
+            <p>
+                Expresiones como "el Internet no sirve" o "la red se
+                satura por tantos usuarios" son percepciones que deben
+                comprobarse con mediciones e información oficial.
+            </p>
+
+            <h3>Actores involucrados</h3>
+
+            <ul>
+                <li>Estudiantes.</li>
+                <li>Docentes.</li>
+                <li>Personal administrativo.</li>
+                <li>Proveedor del servicio de Internet.</li>
+            </ul>
+
+            <h3>Posibles causas</h3>
+
+            <ul>
+                <li>Ancho de banda insuficiente.</li>
+                <li>Falta de mantenimiento.</li>
+                <li>Pocos puntos de acceso.</li>
+                <li>Uso de la red para actividades no académicas.</li>
+            </ul>
+
+            <h3>Áreas de oportunidad</h3>
+
+            <p>
+                Medir y documentar la calidad del servicio, proponer
+                mejoras viables y establecer un canal de reporte y
+                seguimiento con las autoridades.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>📚 Etapa 2. Mi identidad institucional y profesional</h2>
+
+            <table>
+
+                <tr>
+                    <th>Concepto</th>
+                    <th>Definición y aplicación</th>
+                </tr>
+
+                <tr>
+                    <td>Identidad institucional</td>
+                    <td>
+                        Conjunto de valores, historia, símbolos y
+                        características que distinguen a una institución.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Identidad profesional</td>
+                    <td>
+                        Forma en que una persona se reconoce y presenta
+                        como profesionista mediante sus conocimientos,
+                        valores, habilidades y compromisos.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Sentido de pertenencia</td>
+                    <td>
+                        Sentimiento de formar parte de un grupo y estar
+                        comprometido con él.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Ética profesional</td>
+                    <td>
+                        Principios y normas que orientan la conducta
+                        durante el ejercicio de una profesión.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Comunicación asertiva</td>
+                    <td>
+                        Expresar ideas y necesidades con claridad
+                        y respeto.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Participación responsable</td>
+                    <td>
+                        Intervenir en las actividades de la comunidad
+                        con información, respeto y compromiso.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Protocolo y etiqueta</td>
+                    <td>
+                        Reglas de trato, cortesía y formalidad.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Gestión de conflictos</td>
+                    <td>
+                        Capacidad de identificar y analizar desacuerdos
+                        mediante el diálogo.
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>💭 Etapa 3. Análisis ético y toma de decisiones</h2>
+
+            <p>
+                Esta actividad me ayudó a entender que los problemas
+                de la escuela, como la mala conexión a Internet, se
+                resuelven con datos y diálogo. La inconformidad es
+                válida cuando se expresa con respeto, pero también
+                aprendí que se debe verificar la información antes
+                de opinar o compartirla.
+            </p>
+
+            <p>
+                Como estudiante de Ingeniería Informática puedo aportar
+                algo más que quejas: diagnosticar la red con herramientas,
+                documentar el problema y proponer soluciones técnicas.
+                La ética y la comunicación asertiva serán tan importantes
+                como mis conocimientos.
+            </p>
+
+            <p>
+                Mi sentido de pertenencia se fortalece cuando participo
+                de manera responsable, propongo mejoras y cumplo mis
+                compromisos. Considero que un mecanismo de reporte con
+                seguimiento de acuerdos ayudaría a mejorar el servicio
+                y fortalecería la confianza entre estudiantes, docentes
+                y autoridades.
+            </p>
+
+        </section>
+
+
+        <!-- ENLACE DE VIDEO Y DOCUMENTO PDF -->
+
+        <section class="card multimedia-card">
+
+            <h2>📂 Material de la actividad de tutoría</h2>
+
+            <p>
+                En este apartado se muestra el video y el documento PDF
+                relacionados con la actividad.
+            </p>
+
+            <div class="media-grid">
+
+                <!-- ENLACE DE YOUTUBE -->
+
+                <div class="media-panel">
+
+                    <h3>🎥 Video de la actividad</h3>
+
+                    <p>
+                        Para ver el video, ingresa al siguiente enlace de YouTube:
+                    </p>
+
+                    <div class="media-actions">
+
+                        <a
+                            class="media-link"
+                            href="https://youtube.com/shorts/XuqlS8oHCoE?si=SGDFHpdrg5-6fQfa"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            ▶ Ver video en YouTube
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCUMENTO PDF -->
+
+                <div class="media-panel">
+
+                    <h3>📄 Documento de la actividad</h3>
+
+                    <iframe
+                        class="media-frame pdf-frame"
+                        src="Actividad_Tutorias.pdf"
+                        title="Documento PDF de la actividad de tutoría"
+                    >
+                    </iframe>
+
+                    <div class="media-actions">
+
+                        <a
+                            class="media-link"
+                            href="Actividad_Tutorias.pdf"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            📄 Abrir documento PDF
+                        </a>
+
+                        <a
+                            class="media-link"
+                            href="Actividad_Tutorias.pdf"
+                            download
+                        >
+                            ⬇ Descargar PDF
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            © Virginia Agapito Rafael · Portafolio académico
+
+            <br>
+
+            Diseñado con dedicación ✿
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // MENÚ RESPONSIVO PARA CELULAR
+
+    const sidebar = document.getElementById("sidebar");
+
+    const menuButton = document.querySelector(".menu-toggle");
+
+    menuButton.addEventListener("click", function () {
+
+        const abierto = sidebar.classList.toggle("open");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            abierto ? "true" : "false"
+        );
+
+    });
+
+
+    // CERRAR EL MENÚ AL SELECCIONAR UNA PÁGINA
+
+    sidebar.querySelectorAll("nav a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            if (window.innerWidth <= 768) {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+            }
+
+        });
+
+    });
+
+
+    // CERRAR EL MENÚ AL CAMBIAR A COMPUTADORA
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            sidebar.classList.remove("open");
+
+            menuButton.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>

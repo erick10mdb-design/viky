@@ -1,0 +1,1225 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--bg:#f6f1fb;--sidebar:#9675d1;--primary:#8966c9;--pink:#ee9fc5;--text:#3e2e5b;--muted:#827397;--card:#fff;--line:#e9dff4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.layout{min-height:100vh}
+.sidebar{width:260px;background:linear-gradient(180deg,#a78be0,#8564c4);padding:28px 18px;color:#fff;position:fixed;inset:0 auto 0 0;height:100vh;overflow-y:auto;border-radius:0 28px 28px 0;z-index:1000;transition:transform .3s}
+.brand,.profile,.profile-mini{text-align:center;margin-bottom:28px}
+.avatar{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--primary);display:grid;place-items:center;font-size:30px;font-weight:900;margin:0 auto 12px;border:4px solid #ffffff99;overflow:hidden}
+.avatar img,.profile-mini img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.brand h2,.profile h3,.profile-mini h3{font-size:1.1rem;color:white;margin:0 0 5px}
+.brand p,.profile p,.profile-mini p{font-size:.9rem;color:white;opacity:.9;margin:0}
+.sidebar nav,.nav,.nav-links{display:grid;gap:8px}
+.sidebar nav a,.nav a,.nav-links a{color:white;text-decoration:none;padding:12px 13px;border-radius:13px;font-weight:800;display:flex;align-items:center;gap:9px;transition:.2s}
+.sidebar nav a:hover,.sidebar nav a.active,.nav a:hover,.nav a.active,.nav-links a:hover,.nav-links a.active{background:#ffffff30;color:white}
+main,.main-content{margin-left:260px;padding:28px;width:calc(100% - 260px);max-width:1500px;min-width:0;min-height:100vh;display:flex;flex-direction:column}
+.top,.top-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--muted);margin-bottom:22px;font-weight:800}
+.menu-toggle{display:none;background:white;color:var(--primary);border:0;padding:10px 14px;border-radius:12px;font-size:1.4rem;cursor:pointer}
+.search-bar{background:white;padding:12px 18px;border-radius:20px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 15px #00000008;width:300px}
+.search-bar input{border:0;outline:0;font:inherit;width:100%;color:var(--text);background:transparent}
+.hero{background:linear-gradient(120deg,#a78be0,#8564c4);color:white;border-radius:25px;padding:32px;margin-bottom:22px;box-shadow:0 10px 30px #7552aa1f}
+.hero h1{font-size:2rem;margin:10px 0;color:white}
+.hero p{color:white;font-size:1rem;line-height:1.6;margin:0}
+.hero .eyebrow,.hero small{font-weight:900;letter-spacing:2px;color:white}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.stat{font-size:2rem;font-weight:900;color:var(--primary);margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 10px 35px #7552aa18;min-width:0;margin-bottom:18px}
+.card h2{color:var(--text);font-size:1.5rem;margin:0 0 14px}
+.card h3{color:var(--primary);font-size:1.15rem;margin:15px 0 12px}
+.span6{grid-column:span 1}.span12,.full,.wide{grid-column:1/-1}
+p{color:var(--muted);line-height:1.7;font-size:.95rem;margin-bottom:10px}
+strong,b{color:var(--text)}
+h1,h2,h3,h4{line-height:1.35}
+.meta{font-size:.8rem;font-weight:900;color:var(--pink);letter-spacing:1px}
+.muted{color:var(--muted)}
+.pill,.tag{display:inline-block;background:#f1eafa;color:#7453ae;padding:7px 12px;border-radius:20px;margin:4px;font-size:.8rem;font-weight:800}
+.fact{background:#f8f4fc;padding:14px;border-radius:14px;margin:8px 0}
+.project{border-left:4px solid var(--pink)}
+.highlight,.rubric,.reflection{background:#f7f2fc;padding:16px;border-radius:14px;margin-top:15px;color:var(--muted);line-height:1.7;border-left:4px solid var(--primary)}
+.reflection strong{display:block;color:var(--primary);margin-bottom:7px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:.88rem}
+th{background:#eee5fa;color:var(--text);font-weight:800}
+td,th{padding:11px;border:1px solid var(--line);text-align:left;vertical-align:top}
+td{color:var(--muted)}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.8;font-size:.92rem;margin:8px 0}
+.timeline{border-left:3px solid var(--primary);margin:15px 0 15px 8px;padding-left:20px}
+.timeline-item{margin-bottom:22px}.timeline-item h3{margin-top:0}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kanban-column{background:#f7f2fc;padding:15px;border-radius:14px}
+.kanban-column h4{color:var(--primary);margin-bottom:10px}
+.kanban-column p{background:white;padding:10px;border-radius:8px;font-size:.82rem}
+button{border:0;background:var(--primary);color:white;padding:11px 16px;border-radius:12px;cursor:pointer;font:inherit;font-weight:800}
+button:hover{background:#7453ae}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:.88rem;font-weight:700;margin-top:auto}
+@media(max-width:900px){
+ .sidebar{transform:translateX(-100%);border-radius:0}.sidebar.open{transform:translateX(0)}
+ main,.main-content{margin-left:0;width:100%;padding:18px}
+ .menu-toggle{display:block}.search-bar{display:none}
+ .grid{grid-template-columns:1fr}.span6,.span12,.full,.wide{grid-column:1}
+ .kanban{grid-template-columns:1fr}
+ table{display:block;overflow-x:auto;white-space:normal}
+}
+@media(max-width:480px){
+ main,.main-content{padding:14px}.cards{grid-template-columns:1fr}
+ .hero{padding:23px}.hero h1{font-size:1.6rem}.card{padding:19px}.top{flex-wrap:wrap}
+}
+
+/* ADMINISTRADOR DE DOCUMENTOS PDF */
+
+.pdf-manager {
+    margin-top: 20px;
+}
+
+.pdf-upload {
+    background: #f8f4fc;
+    border: 2px dashed #b69bdc;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pdf-label {
+    display: inline-block;
+    background: var(--primary, #8966c9);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.pdf-label:hover {
+    background: #7452b2;
+    transform: translateY(-2px);
+}
+
+.pdf-help {
+    color: #827397;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.pdf-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #f1eafa;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.pdf-file-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pdf-file-details > span {
+    font-size: 30px;
+}
+
+.pdf-file-details strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #513c78;
+}
+
+.pdf-file-details small {
+    display: block;
+    color: #827397;
+    margin-top: 5px;
+}
+
+.delete-pdf {
+    background: #dc6685;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.delete-pdf:hover {
+    background: #bd4568;
+}
+
+.pdf-empty {
+    text-align: center;
+    padding: 35px 15px;
+    background: #faf7fd;
+    border-radius: 16px;
+    color: #827397;
+}
+
+.pdf-empty span {
+    font-size: 45px;
+}
+
+.pdf-empty h3 {
+    color: #7452b2;
+}
+
+.pdf-viewer-container {
+    margin-top: 25px;
+}
+
+.pdf-viewer-container h3 {
+    color: #7452b2;
+    margin-bottom: 12px;
+}
+
+.pdf-viewer-container iframe {
+    width: 100%;
+    height: 650px;
+    border: 2px solid #e5d8f2;
+    border-radius: 15px;
+    background: white;
+}
+
+@media(max-width:600px) {
+    .pdf-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pdf-viewer-container iframe {
+        height: 450px;
+    }
+}
+/* Fotografía del perfil */
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fotografía dentro del CV */
+.foto-cv {
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 7px;
+    border: 3px solid #d9c8ed;
+    border-radius: 30px;
+    background: white;
+    overflow: hidden;
+}
+
+.foto-cv img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 23px;
+    object-fit: cover;
+}
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-photo {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.8);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .hero-photo {
+        width: 85px;
+        height: 85px;
+    }
+}
+/* SECCIÓN DE HABILIDADES */
+.skills-section {
+    padding: 28px;
+    margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee5fa;
+    border-radius: 16px;
+    font-size: 25px;
+}
+
+.section-heading h2 {
+    color: #563c7c;
+    margin: 0 0 5px;
+}
+
+.section-heading p {
+    color: #887b98;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* DISTRIBUCIÓN DE TARJETAS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 23px;
+    border-radius: 20px;
+    border: 1px solid #eadff5;
+    background: #fbf9fe;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(100, 70, 140, .10);
+}
+
+.skill-card.technical {
+    border-top: 5px solid #9675d1;
+}
+
+.skill-card.personal {
+    border-top: 5px solid #ee9fc5;
+}
+
+.skill-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.skill-title span {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee5fa;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.personal .skill-title span {
+    background: #fbe8f1;
+}
+
+.skill-title h3 {
+    color: #65498d;
+    font-size: 19px;
+    margin: 0;
+}
+
+.skill-description {
+    color: #756984;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-list li {
+    position: relative;
+    padding: 12px 12px 12px 28px;
+    margin-bottom: 9px;
+    background: white;
+    border-radius: 12px;
+    color: #746781;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.skill-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 11px;
+    top: 13px;
+    color: #9675d1;
+}
+
+.personal .skill-list li::before {
+    color: #e88fb9;
+}
+
+/* El texto posterior a los dos puntos no aparece en negritas */
+.skill-list li strong {
+    color: #624780;
+    font-weight: 800;
+}
+
+.skills-footer {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 23px;
+    padding: 18px;
+    background: #f2eafa;
+    border-radius: 16px;
+}
+
+.skills-footer span {
+    font-size: 25px;
+}
+
+.skills-footer p {
+    color: #654d82;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 750px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-section {
+        padding: 18px;
+    }
+}
+
+/* ADMINISTRADOR DE DOCUMENTOS PDF */
+
+.pdf-manager {
+    margin-top: 20px;
+}
+
+.pdf-upload {
+    background: #f8f4fc;
+    border: 2px dashed #b69bdc;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pdf-label {
+    display: inline-block;
+    background: var(--primary, #8966c9);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.pdf-label:hover {
+    background: #7452b2;
+    transform: translateY(-2px);
+}
+
+.pdf-help {
+    color: #827397;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.pdf-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #f1eafa;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.pdf-file-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pdf-file-details > span {
+    font-size: 30px;
+}
+
+.pdf-file-details strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #513c78;
+}
+
+.pdf-file-details small {
+    display: block;
+    color: #827397;
+    margin-top: 5px;
+}
+
+.delete-pdf {
+    background: #dc6685;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.delete-pdf:hover {
+    background: #bd4568;
+}
+
+.pdf-empty {
+    text-align: center;
+    padding: 35px 15px;
+    background: #faf7fd;
+    border-radius: 16px;
+    color: #827397;
+}
+
+.pdf-empty span {
+    font-size: 45px;
+}
+
+.pdf-empty h3 {
+    color: #7452b2;
+}
+
+.pdf-viewer-container {
+    margin-top: 25px;
+}
+
+.pdf-viewer-container h3 {
+    color: #7452b2;
+    margin-bottom: 12px;
+}
+
+.pdf-viewer-container iframe {
+    width: 100%;
+    height: 650px;
+    border: 2px solid #e5d8f2;
+    border-radius: 15px;
+    background: white;
+}
+
+@media(max-width:600px) {
+    .pdf-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pdf-viewer-container iframe {
+        height: 450px;
+    }
+}
+/* ===== MENÚ ADAPTABLE PARA CELULARES ===== */
+
+/* Botón del menú */
+.menu-toggle {
+    display: none;
+    border: none;
+    background: #8966c9;
+    color: white;
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1001;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media screen and (max-width: 900px) {
+
+    .layout {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 15px;
+    }
+
+    .top span {
+        font-size: 13px;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        max-width: 85vw;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 1000;
+        transform: translateX(-110%);
+        transition: transform .3s ease;
+        visibility: hidden;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    main {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .hero {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* Ajustes para celulares pequeños */
+@media screen and (max-width: 480px) {
+
+    .top {
+        justify-content: flex-start;
+    }
+
+    .top span:last-child {
+        margin-left: auto;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .pdf-viewer-container iframe {
+        height: 420px;
+    }
+
+    .pdf-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .delete-pdf {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   AJUSTE GENERAL DE TODA LA PANTALLA
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+/* =====================================
+   BARRA LATERAL
+===================================== */
+
+.sidebar {
+    width: 260px;
+    min-width: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar nav a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 24px;
+    overflow-x: hidden;
+}
+
+.top {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =====================================
+   ENCABEZADO MORADO
+===================================== */
+
+.hero {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    overflow: hidden;
+}
+
+.hero small,
+.hero h1,
+.hero p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.hero h1 {
+    margin: 0;
+}
+
+.hero p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =====================================
+   TARJETAS Y TEXTOS
+===================================== */
+
+.card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.card p,
+.card h2,
+.card h3,
+.card li {
+    overflow-wrap: break-word;
+}
+
+.card table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+.card table td,
+.card table th {
+    overflow-wrap: break-word;
+}
+
+/* =====================================
+   VIDEO Y DOCUMENTO PDF
+===================================== */
+
+.multimedia-card,
+.media-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.media-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.video-frame,
+.pdf-frame {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        width: 230px;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 25px;
+    }
+
+    .hero p {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 768px) {
+
+    .layout {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: min(280px, 85vw) !important;
+        height: 100dvh;
+        z-index: 1000;
+        transform: translateX(-110%);
+        transition: transform .25s ease;
+        overflow-y: auto;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    main {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 12px;
+    }
+
+    .top {
+        min-height: 55px;
+        padding: 10px 0;
+        justify-content: flex-start;
+    }
+
+    .menu-toggle {
+        display: inline-flex !important;
+        flex-shrink: 0;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 24px;
+    }
+
+    .hero small,
+    .hero h1,
+    .hero p {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .card {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 18px !important;
+    }
+
+    .card table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .media-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pdf-frame {
+        height: 65vh;
+        min-height: 320px;
+    }
+
+    .media-actions {
+        flex-direction: column;
+    }
+
+    .media-link {
+        width: 100%;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 420px) {
+
+    main {
+        padding: 0 9px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 14px !important;
+    }
+
+    .top span {
+        font-size: 12px;
+    }
+
+    .pdf-frame {
+        min-height: 280px;
+    }
+}
+
+/* =========================================
+   CORRECCIÓN DEFINITIVA DEL MENÚ LATERAL
+========================================= */
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    width: 100%;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    height: 100vh;
+    background: linear-gradient(180deg, #a486dc, #8966c9);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding: 0 24px;
+}
+
+/* =========================================
+   COMPUTADORA
+========================================= */
+
+@media (min-width: 769px) {
+
+    .layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        align-self: start;
+    }
+
+    main {
+        min-width: 0;
+    }
+}
+
+/* =========================================
+   CELULARES Y TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .layout {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100vh;
+    }
+
+    /* MENÚ LATERAL COMPLETO */
+
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: min(280px, 85vw) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+
+        background: linear-gradient(
+            180deg,
+            #a486dc 0%,
+            #8966c9 100%
+        ) !important;
+
+        z-index: 9999 !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        transform: translateX(-105%);
+        transition: transform .3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0) !important;
+    }
+
+    .sidebar .brand {
+        padding-top: 25px;
+    }
+
+    .sidebar nav {
+        padding-bottom: 35px;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    main {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 12px !important;
+    }
+
+    /* ENCABEZADO */
+
+    .top {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: inline-flex !important;
+        flex-shrink: 0;
+    }
+
+    /* PORTADA */
+
+    .hero {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 22px !important;
+        overflow: hidden;
+    }
+
+    .hero h1,
+    .hero p,
+    .hero small {
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    /* TARJETAS */
+
+    main .card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 16px !important;
+    }
+
+    /* TABLAS */
+
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* VIDEO Y PDF */
+
+    .media-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .media-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .video-frame,
+    .pdf-frame {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .pdf-frame {
+        height: 65vh;
+        min-height: 300px;
+    }
+
+    .media-actions {
+        flex-direction: column;
+    }
+
+    .media-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 400px) {
+
+    main {
+        padding: 0 9px !important;
+    }
+
+    .hero {
+        padding: 18px !important;
+    }
+
+    main .card {
+        padding: 13px !important;
+    }
+
+    .sidebar {
+        width: 85vw !important;
+    }
+}
+

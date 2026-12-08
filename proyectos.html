@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos | Virginia Agapito Rafael</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="avatar"><img src="foto-virginia.jpeg" alt="Virginia Agapito" onerror="this.style.display='none';this.parentElement.textContent='VA';"></div>
+    <h2>Virginia Agapito</h2>
+    <p>Estudiante de I.I</p>
+  </div>
+  <nav><a class="active" href="index.html">🏠 Inicio</a>
+<a class="" href="cv.html">📄 Mi CV</a>
+<a class="" href="proyectos.html">💻 Proyectos</a>
+<a class="" href="personal.html">🌸 Desarrollo Personal</a>
+<a class="" href="aprendizaje.html">📚 Aprendizaje</a>
+<a class="" href="profesional.html">🚀 Identidad Profesional</a>
+<a class="" href="actividades.html">📝 Actividades</a></nav>
+</aside>
+<main>
+  <header class="top">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Abrir menú">☰</button>
+    <span>✨ Mi espacio académico</span>
+    <span>PORTAFOLIO / PROYECTOS</span>
+  </header>
+  <header class="hero">
+    <div class="eyebrow">✦ MI TRABAJO ACADÉMICO</div>
+    <h1>Catálogo de Proyectos</h1>
+    <p>Conoce algunos de los trabajos y prácticas que he desarrollado durante mi formación en Ingeniería Informática, combinando programación, electrónica y tecnología.</p>
+  </header>
+  
+<div class="top"><span><b>08</b> Proyectos &nbsp; <b>03</b> Áreas de trabajo</span><label class="search-bar">🔎 <input id="searchInput" placeholder="Buscar proyectos..."></label></div>
+<div class="grid"><section class="card project" data-searchable><span class="meta">PROYECTO 01</span><h2>🚗 Página web de autos</h2><span class="tag">Desarrollo Web</span><p>Diseño de una página web para presentar diferentes automóviles, sus características e imágenes.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 02</span><h2>🌡️ Sensor de temperatura</h2><span class="tag">Electrónica</span><p>Práctica con un sensor DHT22 para obtener lecturas de temperatura y humedad mediante una placa ESP32.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 03</span><h2>🎴 Lotería mazahua digital con RFID</h2><span class="tag">Cultura y Tecnología</span><p>Propuesta interactiva que integra elementos de la cultura mazahua con tecnología RFID y componentes electrónicos.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 04</span><h2>🚶 Sensor de movimiento</h2><span class="tag">Electrónica</span><p>Práctica para detectar movimiento mediante un sensor y comprender su funcionamiento dentro de un circuito.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 05</span><h2>🪑 Página web de muebles de madera</h2><span class="tag">Desarrollo Web</span><p>Sitio web para mostrar productos de una carpintería, sus características e información.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 06</span><h2>🗄️ Base de datos de una carpintería</h2><span class="tag">Bases de Datos</span><p>Organización de información de productos, clientes y registros mediante una base de datos MySQL.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 07</span><h2>🧮 Calculadora web</h2><span class="tag">Programación</span><p>Propuesta de calculadora sencilla para practicar HTML, CSS y JavaScript.</p></section><section class="card project" data-searchable><span class="meta">PROYECTO 08</span><h2>💡 Cubo de luces LED</h2><span class="tag">Electrónica</span><p>Prototipo electrónico con LEDs organizados en forma de cubo para crear secuencias luminosas mediante programación.</p></section></div>
+
+  <footer>© <span class="year"></span> Virginia Agapito Rafael · Portafolio académico<br>Diseñado con dedicación ✿</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+document.querySelectorAll('.sidebar nav a').forEach(link => link.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open')));
+const search = document.getElementById('searchInput');
+if(search) search.addEventListener('input', function() {
+ const term=this.value.toLowerCase();
+ document.querySelectorAll('[data-searchable]').forEach(item => item.style.display=item.textContent.toLowerCase().includes(term)?'':'none');
+});
+</script>
+</body>
+</html>

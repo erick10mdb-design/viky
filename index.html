@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | Virginia Agapito Rafael</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="avatar"><img src="foto-virginia.jpeg" alt="Virginia Agapito" onerror="this.style.display='none';this.parentElement.textContent='VA';"></div>
+    <h2>Virginia Agapito</h2>
+    <p>Estudiante de I.I</p>
+  </div>
+  <nav><a class="active" href="index.html">🏠 Inicio</a>
+<a class="" href="cv.html">📄 Mi CV</a>
+<a class="" href="proyectos.html">💻 Proyectos</a>
+<a class="" href="personal.html">🌸 Desarrollo Personal</a>
+<a class="" href="aprendizaje.html">📚 Aprendizaje</a>
+<a class="" href="profesional.html">🚀 Identidad Profesional</a>
+<a class="" href="actividades.html">📝 Actividades</a></nav>
+</aside>
+<main>
+ <header class="hero">
+
+    <div class="hero-content">
+        <div class="eyebrow">✦ PORTAFOLIO ACADÉMICO</div>
+        <h1>Mi espacio académico</h1>
+        <p>Conociendo mis habilidades, conocimientos y objetivos para el futuro.</p>
+    </div>
+
+    <div class="hero-photo">
+        <img src="foto-virginia.jpeg" alt="Virginia Agapito">
+    </div>
+
+</header>
+  
+<div class="cards">
+ <section class="card"><div class="stat">18</div><b>Actividades</b></section>
+ <section class="card"><div class="stat">8</div><b>Proyectos</b></section>
+ <section class="card"><div class="stat">5.º</div><b>Semestre</b></section>
+</div>
+<section class="card">
+ <h2>🌸 Sobre mí</h2>
+ <p>Soy Virginia Agapito Rafael, tengo 20 años y estudio el quinto semestre de Ingeniería Informática en el Tecnológico de Estudios Superiores de San Felipe del Progreso.</p>
+ <p>Me interesa fortalecer mis conocimientos de programación, electrónica y diseño de páginas web, con un enfoque especial en la ciberseguridad y la protección de la información.</p>
+</section>
+<section class="card">
+ <h2>🎯 Mi objetivo</h2>
+ <p>Orientar mi formación hacia la ciberseguridad, aprender a identificar riesgos digitales y contribuir a la protección de sistemas, redes y datos mediante prácticas responsables.</p>
+ <h3>✨ Mis metas</h3>
+ <p>Mejorar mi rendimiento académico, fortalecer mis habilidades técnicas y adquirir experiencia práctica en el área de seguridad digital.</p>
+</section>
+
+  <footer>© <span class="year"></span> Virginia Agapito Rafael · Portafolio académico<br>Diseñado con dedicación ✿</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+document.querySelectorAll('.sidebar nav a').forEach(link => link.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open')));
+const search = document.getElementById('searchInput');
+if(search) search.addEventListener('input', function() {
+ const term=this.value.toLowerCase();
+ document.querySelectorAll('[data-searchable]').forEach(item => item.style.display=item.textContent.toLowerCase().includes(term)?'':'none');
+});
+</script>
+</body>
+</html>
